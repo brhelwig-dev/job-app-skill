@@ -1,0 +1,6 @@
+ARG BASE=ghcr.io/brhelwig-dev/dev-container:base
+FROM ghcr.io/typst/typst:0.15.1 AS typst
+FROM ${BASE}
+USER root
+COPY --from=typst /bin/typst /usr/local/bin/typst
+USER dev
