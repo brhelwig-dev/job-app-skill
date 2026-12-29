@@ -1,0 +1,17 @@
+{
+  "name": "job-app-skill",
+  "build": { "dockerfile": "Containerfile" },
+  "remoteUser": "dev",
+  "updateRemoteUserUID": false,
+  "runArgs": [
+    "--userns=keep-id:uid=1000,gid=1000",
+    "--cap-drop=all",
+    "--security-opt=no-new-privileges"
+  ],
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/job-app-skill,type=bind",
+  "workspaceFolder": "/workspaces/job-app-skill",
+  "mounts": [
+    "source=${localWorkspaceFolder}/.devcontainer,target=/workspaces/job-app-skill/.devcontainer,type=bind,readonly",
+    "source=${localWorkspaceFolder}/.git,target=/workspaces/job-app-skill/.git,type=bind,readonly"
+  ]
+}
